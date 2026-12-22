@@ -17,6 +17,8 @@ Package {
     ]
     batches: [
         Batch { name: "http", include: ["pkg/http/*.blood"], exclude: ["pkg/http/*_tests.blood", "pkg/http/refusals"] }
+        Batch { name: "http-app", include: ["pkg/http/app/*.blood"], exclude: ["pkg/http/app/*_tests.blood"] }
+        Batch { name: "http-server", include: ["pkg/http/server/*.blood"], exclude: ["pkg/http/server/*_tests.blood"] }
         Batch { name: "tests", marks: [.Test, .Leaf], include: ["pkg/http/*.blood"] }
     ]
     unloaded: ["pkg/http/refusals/*.blood"]

@@ -1,0 +1,24 @@
+/// Regression coverage for the public pkg/http package batches.
+namespace http.package_batch_tests
+
+pub fn app_and_server_symbols(
+    request: http.Request,
+    meta: http.RequestMeta,
+    options: http.ServeOptions,
+) -> u8 {
+    let _ = request
+    let _ = meta
+    let _ = options
+    0
+}
+
+pub fn response_symbol() -> http.Response {
+    http.Response.no_content()
+}
+
+pub fn service_symbols() needs { http.Exchange, http.SseHub } {
+}
+
+test "pkg/http exports app and server production symbols" {
+    assert true
+}
